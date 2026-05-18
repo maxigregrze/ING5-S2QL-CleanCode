@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -34,5 +35,17 @@ class SalleDeSportTest {
         Abonnement abo2 = new AbonnementBasic("R-2", LocalDate.of(2026, 1, 1), 1, 45.0);
         assertTrue(salle.ajouterAdherent(new Adherent(1, "Dupont", abo1, null)));
         assertFalse(salle.ajouterAdherent(new Adherent(1, "Martin", abo2, null)));
+    }
+
+    @Test
+    @DisplayName("trouverAdherent — adhérent existant")
+    void trouverAdherent_existing_shouldReturnAdherent() {
+        SalleDeSport salle = new SalleDeSport();
+        Abonnement abo = new AbonnementBasic("R-42", LocalDate.of(2026, 1, 1), 1, 40.0);
+        Adherent a = new Adherent(42, "Curie", abo, null);
+        assertTrue(salle.ajouterAdherent(a));
+        var found = salle.trouverAdherent(42);
+        assertTrue(found.isPresent());
+        assertEquals("Curie", found.get().getNom());
     }
 }

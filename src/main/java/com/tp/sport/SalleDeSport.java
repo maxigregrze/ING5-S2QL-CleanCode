@@ -2,6 +2,7 @@ package com.tp.sport;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 public class SalleDeSport {
     private List<Adherent> adherents;
@@ -54,13 +55,8 @@ public class SalleDeSport {
         return resultat;
     }
 
-    public Adherent trouverAdherent(int id) {
-        for (Adherent a : adherents) {
-            if (a.getId() == id) {
-                return a;
-            }
-        }
-        throw new RuntimeException("Adhérent introuvable pour id=" + id);
+    public Optional<Adherent> trouverAdherent(int id) {
+        return Optional.empty();
     }
 
     @Override
