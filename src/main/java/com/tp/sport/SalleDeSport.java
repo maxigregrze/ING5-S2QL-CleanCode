@@ -56,7 +56,7 @@ public class SalleDeSport {
     }
 
     public Optional<Adherent> trouverAdherent(int id) {
-        return Optional.empty();
+        return adherents.stream().filter(a -> a.getId() == id).findFirst();
     }
 
     @Override
