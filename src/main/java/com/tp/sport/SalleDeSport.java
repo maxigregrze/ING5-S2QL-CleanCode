@@ -24,7 +24,8 @@ public class SalleDeSport {
 
     //Méthodes
     public boolean ajouterAdherent(Adherent a) {
-        return false;
+        adherents.add(a);
+        return true;
     }
 
     public void ajouterSeance(Seance s) {
