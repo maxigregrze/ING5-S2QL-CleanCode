@@ -24,6 +24,12 @@ public class SalleDeSport {
 
     //Méthodes
     public boolean ajouterAdherent(Adherent a) {
+        if (a == null) {
+            return false;
+        }
+        if (adherents.stream().anyMatch(x -> x.getId() == a.getId())) {
+            return false;
+        }
         adherents.add(a);
         return true;
     }
