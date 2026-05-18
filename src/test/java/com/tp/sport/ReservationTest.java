@@ -28,4 +28,12 @@ class ReservationTest {
         r.ajouterPrestation(new Prestation("C1", "Coach", 12.25));
         assertEquals(17.75, r.coutPrestation(), 1e-9);
     }
+
+    @Test
+    @DisplayName("Reservation.annuler → statut ANNULEE")
+    void annuler_shouldSetStatutAnnulee() {
+        Reservation r = new Reservation(seance());
+        r.annuler();
+        assertEquals(StatutReservation.ANNULEE, r.getStatut());
+    }
 }
