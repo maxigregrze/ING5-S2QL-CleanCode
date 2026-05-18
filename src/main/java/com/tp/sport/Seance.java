@@ -28,8 +28,8 @@ public class Seance {
         return capaciteMax;
     }
 
-    //Méthode
+    @Override
     public String toString() {
-        return "Seance{"id, nom, dateHeure, capaciteMax}";
+        return "Seance{id=" + id + ", nom=" + nom + ", dateHeure=" + dateHeure + ", capaciteMax=" + capaciteMax + "}";
     }
 }

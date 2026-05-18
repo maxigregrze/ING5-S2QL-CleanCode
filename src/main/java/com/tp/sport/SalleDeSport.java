@@ -6,55 +6,58 @@ public class SalleDeSport {
     private List<Seance> seances;
 
     //Constructeur
-    public SalleDeSport () {
-        this.adherents = adherents;
-        this.seances = seances;
+    public SalleDeSport() {
+        this.adherents = new ArrayList<>();
+        this.seances = new ArrayList<>();
     }
+
     //Getters
     public List<Adherent> getAdherents() {
         return adherents;
     }
+
     public List<Seance> getSeances() {
         return seances;
     }
 
     //Méthodes
     public void ajouterAdherent(Adherent a) {
-      if (a !=null) {
-          adherents.add(a);
+        if (a != null) {
+            adherents.add(a);
         }
     }
+
     public void ajouterSeance(Seance s) {
-        if (s !=null) {
+        if (s != null) {
             seances.add(s);
         }
     }
+
     public List<Seance> seancesDisponibles() {
         return seances;
     }
+
     public List<Adherent> adherentsAvecSauna() {
         List<Adherent> resultat = new ArrayList<>();
         for (Adherent a : adherents) {
-            if (a.getAbonnement() !=null && a.getAbonnement() .permetAccesSauna()) {
+            if (a.getAbonnement() != null && a.getAbonnement().permetAccesSauna()) {
                 resultat.add(a);
             }
         }
         return resultat;
     }
+
     public Adherent trouverAdherent(int id) {
         for (Adherent a : adherents) {
-            if (a.getId() ==id) {
+            if (a.getId() == id) {
                 return a;
             }
         }
-        throw new RuntimeException("Adhérent introuvable par id=:" + id);
-
-        public String toString() {
-            return "Salle de sport" + "nombre d'adhérents:" + adherents.size() + "nombre de séances:" + seances.size();
-        }
-
+        throw new RuntimeException("Adhérent introuvable pour id=" + id);
     }
 
-
-
+    @Override
+    public String toString() {
+        return "Salle de sport nombre d'adhérents:" + adherents.size() + " nombre de séances:" + seances.size();
+    }
 }
