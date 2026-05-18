@@ -48,4 +48,11 @@ class SalleDeSportTest {
         assertTrue(found.isPresent());
         assertEquals("Curie", found.get().getNom());
     }
+
+    @Test
+    @DisplayName("trouverAdherent — adhérent inexistant → Optional vide")
+    void trouverAdherent_missing_shouldReturnEmpty() {
+        SalleDeSport salle = new SalleDeSport();
+        assertTrue(salle.trouverAdherent(999).isEmpty());
+    }
 }
