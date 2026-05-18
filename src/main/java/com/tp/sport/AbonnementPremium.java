@@ -3,6 +3,8 @@ package com.tp.sport;
 import java.time.LocalDate;
 
 public class AbonnementPremium extends Abonnement {
+    private static final double TAUX_REMISE_PREMIUM = 0.10;
+
     private int creditsCoach;
 
     public AbonnementPremium(String reference, LocalDate dateDebut, int dureeMois, double prixMensuel, int creditsCoach) {
@@ -22,6 +24,11 @@ public class AbonnementPremium extends Abonnement {
     @Override
     public int creditsCoachInclus() {
         return creditsCoach;
+    }
+
+    @Override
+    public double coutTotal() {
+        return super.coutTotal() * (1.0 - TAUX_REMISE_PREMIUM);
     }
 
 }
