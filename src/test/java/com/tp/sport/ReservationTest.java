@@ -19,4 +19,13 @@ class ReservationTest {
         Reservation r = new Reservation(seance());
         assertEquals(0.0, r.coutPrestation(), 1e-9);
     }
+
+    @Test
+    @DisplayName("Reservation.coutPrestation — 2 prestations → somme correcte")
+    void coutPrestation_twoPrestations_shouldSumPrices() {
+        Reservation r = new Reservation(seance());
+        r.ajouterPrestation(new Prestation("S1", "Sauna", 5.5));
+        r.ajouterPrestation(new Prestation("C1", "Coach", 12.25));
+        assertEquals(17.75, r.coutPrestation(), 1e-9);
+    }
 }
