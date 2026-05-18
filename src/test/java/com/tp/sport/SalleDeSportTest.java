@@ -25,4 +25,14 @@ class SalleDeSportTest {
         SalleDeSport salle = new SalleDeSport();
         assertFalse(salle.ajouterAdherent(null));
     }
+
+    @Test
+    @DisplayName("ajouterAdherent — id doublon → false")
+    void ajouterAdherent_duplicateId_shouldReturnFalse() {
+        SalleDeSport salle = new SalleDeSport();
+        Abonnement abo1 = new AbonnementBasic("R-1", LocalDate.of(2026, 1, 1), 1, 40.0);
+        Abonnement abo2 = new AbonnementBasic("R-2", LocalDate.of(2026, 1, 1), 1, 45.0);
+        assertTrue(salle.ajouterAdherent(new Adherent(1, "Dupont", abo1, null)));
+        assertFalse(salle.ajouterAdherent(new Adherent(1, "Martin", abo2, null)));
+    }
 }
