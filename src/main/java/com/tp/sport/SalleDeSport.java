@@ -1,3 +1,5 @@
+package com.tp.sport;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -21,10 +23,8 @@ public class SalleDeSport {
     }
 
     //Méthodes
-    public void ajouterAdherent(Adherent a) {
-        if (a != null) {
-            adherents.add(a);
-        }
+    public boolean ajouterAdherent(Adherent a) {
+        return false;
     }
 
     public void ajouterSeance(Seance s) {

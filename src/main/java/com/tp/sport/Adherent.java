@@ -1,3 +1,5 @@
+package com.tp.sport;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -10,6 +12,7 @@ public class Adherent {
     //Constructeurs
     public Adherent(int id, String nom, Abonnement abonnement, List<Reservation> reservations) {
         this.id = id;
+        this.nom = nom;
         this.abonnement = abonnement;
         this.reservations = new ArrayList<>();
     }

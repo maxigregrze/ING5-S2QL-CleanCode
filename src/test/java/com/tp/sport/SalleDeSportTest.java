@@ -1,0 +1,20 @@
+package com.tp.sport;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+import java.time.LocalDate;
+
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+class SalleDeSportTest {
+
+    @Test
+    @DisplayName("ajouterAdherent — cas nominal (adhérent valide)")
+    void ajouterAdherent_valid_shouldReturnTrue() {
+        SalleDeSport salle = new SalleDeSport();
+        Abonnement abo = new AbonnementBasic("R-1", LocalDate.of(2026, 1, 1), 1, 40.0);
+        Adherent adherent = new Adherent(1, "Dupont", abo, null);
+        assertTrue(salle.ajouterAdherent(adherent));
+    }
+}
