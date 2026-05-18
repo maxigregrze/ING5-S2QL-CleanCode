@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
 
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class SalleDeSportTest {
@@ -16,5 +17,12 @@ class SalleDeSportTest {
         Abonnement abo = new AbonnementBasic("R-1", LocalDate.of(2026, 1, 1), 1, 40.0);
         Adherent adherent = new Adherent(1, "Dupont", abo, null);
         assertTrue(salle.ajouterAdherent(adherent));
+    }
+
+    @Test
+    @DisplayName("ajouterAdherent — adhérent null → false")
+    void ajouterAdherent_null_shouldReturnFalse() {
+        SalleDeSport salle = new SalleDeSport();
+        assertFalse(salle.ajouterAdherent(null));
     }
 }
