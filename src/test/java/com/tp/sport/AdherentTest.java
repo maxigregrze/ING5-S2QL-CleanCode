@@ -14,7 +14,7 @@ class AdherentTest {
     @DisplayName("Adherent.depensesTotales — statuts mixtes → seules CONFIRMEES comptent")
     void depensesTotales_mixedStatuts_shouldCountConfirmedOnly() {
         Abonnement abo = new AbonnementBasic("R1", LocalDate.of(2026, 1, 1), 1, 30.0);
-        Adherent adherent = new Adherent(1, "Test", abo, null);
+        Adherent adherent = new Adherent(1, "Test", abo);
 
         Seance s = new Seance(1, "Yoga", LocalDateTime.of(2026, 8, 1, 10, 0), 20);
         Reservation confirmee = new Reservation(s);

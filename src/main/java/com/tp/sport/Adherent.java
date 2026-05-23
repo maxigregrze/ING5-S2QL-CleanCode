@@ -4,13 +4,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Adherent {
-    public int id;
-    public String nom;
-    public Abonnement abonnement;
-    public List<Reservation> reservations;
+    private final int id;
+    private final String nom;
+    private final Abonnement abonnement;
+    private final List<Reservation> reservations;
 
     //Constructeurs
-    public Adherent(int id, String nom, Abonnement abonnement, List<Reservation> reservations) {
+    public Adherent(int id, String nom, Abonnement abonnement) {
         this.id = id;
         this.nom = nom;
         this.abonnement = abonnement;
@@ -57,7 +57,7 @@ public class Adherent {
         return futures;
     }
     public String toString() {
-        return "Adherent:" + "Id:" +id + "Nom" + nom + "Son abonnement" + abonnement + "Nb de reservation" + reservations.size();
+        return "Adherent:" + "Id:" + id + "Nom" + nom + "Son abonnement" + abonnement + "Nb de reservation" + reservations.size();
     }
 }
 

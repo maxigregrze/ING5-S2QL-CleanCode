@@ -2,65 +2,78 @@ package com.tp.sport;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
 public class SalleDeSport {
-    private List<Adherent> adherents;
-    private List<Seance> seances;
 
-    //Constructeur
-    public SalleDeSport() {
-        this.adherents = new ArrayList<>();
-        this.seances = new ArrayList<>();
+    private final SalleDeSportRepository repository;
+
+    public SalleDeSport(SalleDeSportRepository repository) {
+        this.repository = Objects.requireNonNull(repository);
     }
 
-    //Getters
     public List<Adherent> getAdherents() {
-        return adherents;
+        return repository.getAdherents();
     }
 
     public List<Seance> getSeances() {
-        return seances;
+        return repository.getSeances();
     }
 
-    //Méthodes
     public boolean ajouterAdherent(Adherent a) {
-        if (a == null) {
+        if (isNullAdherent(a) || hasDuplicateId(a)) {
             return false;
         }
-        if (adherents.stream().anyMatch(x -> x.getId() == a.getId())) {
-            return false;
-        }
-        adherents.add(a);
+        enregistrerAdherent(a);
         return true;
+    }
+
+    private static boolean isNullAdherent(Adherent a) {
+        return a == null;
+    }
+
+    private boolean hasDuplicateId(Adherent a) {
+        return repository.getAdherents().stream().anyMatch(x -> x.getId() == a.getId());
+    }
+
+    private void enregistrerAdherent(Adherent a) {
+        repository.getAdherents().add(a);
     }
 
     public void ajouterSeance(Seance s) {
         if (s != null) {
-            seances.add(s);
+            repository.getSeances().add(s);
         }
     }
 
     public List<Seance> seancesDisponibles() {
-        return seances;
+        return repository.getSeances();
     }
 
     public List<Adherent> adherentsAvecSauna() {
         List<Adherent> resultat = new ArrayList<>();
-        for (Adherent a : adherents) {
-            if (a.getAbonnement() != null && a.getAbonnement().permetAccesSauna()) {
+        for (Adherent a : repository.getAdherents()) {
+            if (aSauna(a)) {
                 resultat.add(a);
             }
         }
         return resultat;
     }
 
+    private static boolean aSauna(Adherent a) {
+        return a.getAbonnement() != null && a.getAbonnement().permetAccesSauna();
+    }
+
     public Optional<Adherent> trouverAdherent(int id) {
-        return adherents.stream().filter(a -> a.getId() == id).findFirst();
+        return repository.getAdherents().stream()
+                .filter(a -> a.getId() == id)
+                .findFirst();
     }
 
     @Override
     public String toString() {
-        return "Salle de sport nombre d'adhérents:" + adherents.size() + " nombre de séances:" + seances.size();
+        return "Salle de sport nombre d'adhérents:" + repository.getAdherents().size()
+                + " nombre de séances:" + repository.getSeances().size();
     }
 }
