@@ -17,6 +17,7 @@
         <junit.version>5.11.4</junit.version>
         <!-- Scanner 5.x: use local JDK instead of downloading JRE from SonarQube (avoids 401 on /api/v2/analysis/jres). -->
         <sonar.scanner.skipJreProvisioning>true</sonar.scanner.skipJreProvisioning>
+        <sonar.coverage.exclusions>**/Main.java,**/DatabaseConnection.java</sonar.coverage.exclusions>
     </properties>
 
     <dependencies>
@@ -58,6 +59,53 @@
                 <groupId>org.sonarsource.scanner.maven</groupId>
                 <artifactId>sonar-maven-plugin</artifactId>
                 <version>5.0.0.4389</version>
+            </plugin>
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <version>0.8.12</version>
+                <configuration>
+                    <!-- Point d'entrée démo + JDBC : hors périmètre métier testé -->
+                    <excludes>
+                        <exclude>com/tp/sport/Main.class</exclude>
+                        <exclude>com/tp/sport/DatabaseConnection.class</exclude>
+                    </excludes>
+                </configuration>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>prepare-agent</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>report</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>report</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>jacoco-check</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>check</goal>
+                        </goals>
+                        <configuration>
+                            <rules>
+                                <rule>
+                                    <element>BUNDLE</element>
+                                    <limits>
+                                        <limit>
+                                            <counter>LINE</counter>
+                                            <value>COVEREDRATIO</value>
+                                            <minimum>0.75</minimum>
+                                        </limit>
+                                    </limits>
+                                </rule>
+                            </rules>
+                        </configuration>
+                    </execution>
+                </executions>
             </plugin>
         </plugins>
     </build>

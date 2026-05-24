@@ -29,4 +29,16 @@ class AdherentTest {
 
         assertEquals(40.0, adherent.depensesTotales(), 1e-9);
     }
+
+    @Test
+    @DisplayName("Adherent.reserver — ajoute une réservation liée à la séance")
+    void reserver_shouldAppendReservation() {
+        Abonnement abo = new AbonnementBasic("R1", LocalDate.of(2026, 1, 1), 1, 30.0);
+        Adherent adherent = new Adherent(1, "T", abo);
+        Seance seance = new Seance(1, "Spinning", LocalDateTime.of(2026, 9, 1, 9, 0), 12);
+        Reservation r = adherent.reserver(seance);
+        assertEquals(1, adherent.getReservations().size());
+        assertEquals(seance, r.getSeance());
+        assertEquals(StatutReservation.CONFIRMEE, r.getStatut());
+    }
 }
