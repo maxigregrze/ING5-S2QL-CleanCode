@@ -46,6 +46,7 @@ public class Adherent {
         }
         return total;
     }
+    
     public List<Reservation> reservationsFutures() {
         List<Reservation> futures = new ArrayList<>();
         for (Reservation r : reservations) {

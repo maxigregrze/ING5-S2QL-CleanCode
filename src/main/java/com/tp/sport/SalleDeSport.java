@@ -71,6 +71,12 @@ public class SalleDeSport {
                 .findFirst();
     }
 
+    public Reservation reserver(Seance s) {
+        Reservation r = new Reservation(s);
+        reservations.add(r);
+        return r;
+    }
+
     @Override
     public String toString() {
         return "Salle de sport nombre d'adhérents:" + repository.getAdherents().size()
